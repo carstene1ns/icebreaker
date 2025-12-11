@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.18...4.0)
 # Define the metadata
 project(icebreaker
 	VERSION 2.2.2
-	DESCRIPTION "Trap the penguins by breaking the ice"
+	DESCRIPTION "An addictive action-puzzle game involving bouncing penguins"
 	HOMEPAGE_URL "http://www.mattdm.org/icebreaker/"
 	LANGUAGES C)
 
@@ -97,7 +97,7 @@ if(UNIX)
 	# Manual page
 	configure_file(icebreaker.man.in icebreaker.6 @ONLY)
 	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/icebreaker.6
-		DESTINATION ${CMAKE_INSTALL_MANDIR})
+		DESTINATION ${CMAKE_INSTALL_MANDIR}/man6)
 
 	# Desktop entry
 	install(FILES icebreaker.desktop
@@ -107,15 +107,33 @@ if(UNIX)
 	install(FILES icebreaker_128.png RENAME icebreaker.png
 		DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps)
 
+	# Metainfo
+	install(FILES metainfo.xml RENAME org.mattdm.icebreaker.metainfo.xml
+		DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/metainfo)
+
 	# Game data / Themes
 	install(FILES ${GAMEDATA} DESTINATION ${DATAPREFIX})
+
+	# Documentation
+	install(FILES README README.themes TODO ChangeLog
+		DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/doc)
 endif()
 
 # Packaging
 set(CPACK_SOURCE_GENERATOR "") # disable CPack source package, using github
+set(CPACK_PACKAGE_CONTACT "Matt")
+set(CPACK_PACKAGE_VENDOR "Matt")
 if(UNIX)
 	# rpm
-	# TODO: CMake can build rpms: https://cmake.org/cmake/help/v3.18/cpack_gen/rpm.html
+	option(BUILD_RPMS "Enable building RPM binary and source packages" OFF)
+	if(BUILD_RPMS)
+		set(CPACK_RPM_USER_BINARY_SPECFILE ${CMAKE_SOURCE_DIR}/packaging/icebreaker.spec.in)
+		set(CPACK_PACKAGE_FILE_NAME "${PROJECT_NAME}-${PROJECT_VERSION}")
+		set(CPACK_GENERATOR RPM)
+		set(CPACK_SOURCE_GENERATOR RPM)
+		set(CPACK_SOURCE_IGNORE_FILES "/\\.git/;/build/;/build-*/")
+		#set(CPACK_RPM_PACKAGE_DEBUG 1) # debug
+	endif()
 
 	# tar.xz (from git checkout)
 	set(TARBALL_BASENAME "${PROJECT_NAME}-${PROJECT_VERSION}")
@@ -129,8 +147,6 @@ if(UNIX)
 		WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 		COMMENT "Generating source distribution tarball with git"
 		VERBATIM)
-
-	set(CPACK_GENERATOR RPM)
 elseif(WIN32)
 	set(CMAKE_INSTALL_BINDIR "dist")
 	install(TARGETS icebreaker
