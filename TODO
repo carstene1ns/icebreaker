@@ -1,10 +1,8 @@
 Next things that should be done
 -------------------------------
 
-1. Update to SDL2.
-2. Integer-scaled 2x and 3x window sizes for modern screen resolutions.
-3. Find someone to update for Mac.
-4. Modernize the Windows install script.
+1. Find someone to update for Mac.
+2. Modernize the Windows install script.
 
 
 Also, there's a performance optimization I made which either created or
@@ -15,7 +13,7 @@ that, which is probably mostly fine because my commit messages did not
 follow whatchamightcall "best practices").
 
 Below this, find the _previous_ todo list, circa 2003. Some of these are
-still good ideas. Other parts, like the BeOS port, can probably be dropped.
+still good ideas. Other parts, can probably be dropped.
 Also, please no one rewrite this in C++. (Um, and don't tempt me with Rust
 suggestions.)
 
@@ -60,12 +58,7 @@ For 2.2: (but sooner if we're lucky):
 - look for themes in an os-specific directory -- ~/.icebreaker on Linux
   (which means migrating the current ~/.icebreaker to either ~/.icebreakerrc
   or ~/.icebreaker/icebreakerrc) -- in addition to the standard directory.
-  on BeOS, this might mean looking in the same dir in which the executable
-  resides... need to check about that.
 - make man page version of themes help?
-- unbreak BeOS port (looking to be a pain, and let's face it, this is an
-  increasingly marginal platform. even the person who did the initial port
-  doesn't actually seem to run the OS very often....)
 - ability to use bitmaps for backgrounds
 - ability to use png instead of bmp -- use SDL_image.
 
@@ -96,19 +89,14 @@ For 3.0:
   (maybe lines also)
 
 Possibly:
-- convert to C++ -- reduce global variables
+- reduce global variables
 - have bonus Things which get you points (or change game mechanics) for
   trapping with a single penguin. (in a small enough space?)
 - user-definable keys
 - internationalization - translations and fonts
-- move themes to a subdir
-  a) in the source tree
-  b) in the datadir?
-
+- move themes to a subdir in the datadir?
 
 Probably never:
-- make GNOME/KDE versions?
-- Mac OS 9 port?
 - the animation is really jerky with some refresh rates. what to do about
   this? last time I wrote a game was under DOS, and you could easily
   sync to the vertical refresh.....
