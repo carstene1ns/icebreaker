@@ -4,8 +4,9 @@ it. (If you've never done that before, don't worry -- it's actually
 amazingly easy -- just do "rpm --rebuild icebreaker.src.rpm".)
 
 You can of course also install from Plain Old Source. You should be able to
-just do "make", and then as root, "make install". You'll need the SDL
-libraries from <http://www.libsdl.org/>, if you don't have them already.
+just do "cmake -B builddir", "cmake --build builddir" and then as root,
+"cmake --install builddir". You'll need the SDL2 libraries from
+<http://www.libsdl.org/>, if you don't have them already.
 
-Note that if you don't have the data files in the right place ("make
-install" should do it), the game will crash ignominiously on startup.
+Note that if you don't have the data files in the right place (install step
+should do it), the game will crash ignominiously on startup.

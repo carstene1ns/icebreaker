@@ -136,10 +136,7 @@ WHICH:
 
   (As in, "On which libraries does icebreaker depend?")
   
-  libSDL and libSDL_mixer. <http://www.libsdl.org/>
-
-  Currently, it requirees the 1.2 version; porting to 2.x would be a good
-  idea.
+  libSDL2 and libSDL2_mixer. <http://www.libsdl.org/>
 
 
 WHITHER:
@@ -151,8 +148,8 @@ WHITHER:
 Copyright (C) 2000-2020 Matthew Miller and others and released under the
 terms of the GNU General Public License, version 2 or later.
 
-This project uses the Simple DirectMedia Layer and SDL Mixer libraries which
-are available under the GNU LGPL license. SDL and SDL_mixer source code
-should be available from wherever you got IceBreaker; if you can't find it,
-it is available at <http://www.mattdm.org/icebreaker/> or at the main SDL 
-site <http://www.libsdl.org/>.
+This project uses the Simple DirectMedia Layer and SDL Mixer libraries
+(version 2) which are available under the zlib license. SDL and SDL_mixer
+source code should be available from wherever you got IceBreaker;
+if you can't find it, it is available at <http://www.mattdm.org/icebreaker/>
+or at the main SDL site <http://www.libsdl.org/>.
